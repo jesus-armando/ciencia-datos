@@ -1,0 +1,327 @@
+/* ------------------------------------------------------------------
+   Colores: se definen una sola vez y se usan por nombre.
+   Cada especie tiene siempre el mismo color (igual que en los notebooks).
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --fondo: #f6f6f4;
+  --superficie: #ffffff;
+  --texto: #191919;
+  --texto-suave: #666666;
+  --borde: rgba(11, 11, 11, 0.10);
+  --linea: #e7e7e7;
+  --riel: #ececec;
+  --acento: #2b2b2b;
+
+  --setosa: #257de0;
+  --versicolor: #f47230;
+  --virginica: #00b894;
+  --sepalo: #b9c7ad;
+  --centro: #f2c14e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fondo: #0b0b0b;
+    --superficie: #191919;
+    --texto: #efefef;
+    --texto-suave: #9c9c9c;
+    --borde: rgba(255, 255, 255, 0.10);
+    --linea: #303030;
+    --riel: #2c2c2c;
+    --acento: #e0e0e0;
+
+    --setosa: #338ced;
+    --versicolor: #e76624;
+    --virginica: #00a888;
+    --sepalo: #5e6b55;
+    --centro: #d9a93a;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Estructura general
+   ------------------------------------------------------------------ */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.encabezado {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 24px;
+}
+.antetitulo {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+}
+.intro {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--texto-suave);
+}
+code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.paneles {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-cabecera h2 { margin: 4px 0; font-size: 1.35rem; }
+.panel-cabecera p { margin: 0; color: var(--texto-suave); }
+.tipo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+}
+
+/* ------------------------------------------------------------------
+   Botones de ejemplo y controles deslizantes
+   ------------------------------------------------------------------ */
+.ejemplos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+.ejemplos button {
+  font: inherit;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+.ejemplos button:hover { background: var(--riel); }
+
+.controles { display: grid; gap: 14px; }
+
+.control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+}
+.control-nombre { font-size: 0.925rem; }
+.control output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.control input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--acento);
+}
+
+/* ------------------------------------------------------------------
+   Resultado
+   ------------------------------------------------------------------ */
+.resultado {
+  border-top: 1px solid var(--linea);
+  padding-top: 20px;
+}
+.resultado-titulo {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+.resultado-numero {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.unidad { font-size: 1.25rem; font-weight: 500; color: var(--texto-suave); }
+
+/* El color de la especie predicha se guarda en --color-especie */
+.resultado-arbol {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 20px;
+  align-items: center;
+  --color-especie: var(--texto-suave);
+}
+.resultado-arbol[data-especie="setosa"]     { --color-especie: var(--setosa); }
+.resultado-arbol[data-especie="versicolor"] { --color-especie: var(--versicolor); }
+.resultado-arbol[data-especie="virginica"]  { --color-especie: var(--virginica); }
+
+.resultado-especie {
+  margin: 0 0 12px;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: capitalize;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.resultado-especie::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-especie);
+  flex: none;
+}
+
+/* Dibujo de la flor */
+.flor { margin: 0; text-align: center; }
+.flor svg { width: 100%; height: auto; display: block; }
+.flor figcaption { font-size: 0.75rem; color: var(--texto-suave); }
+.sepalo { fill: var(--sepalo); stroke: var(--superficie); stroke-width: 2; }
+.petalo { fill: var(--color-especie); stroke: var(--superficie); stroke-width: 2; }
+.centro { fill: var(--centro); }
+
+/* Barras de probabilidad */
+.probabilidades { display: grid; gap: 6px; }
+.prob-fila {
+  display: grid;
+  grid-template-columns: 84px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+}
+.prob-nombre { text-transform: capitalize; }
+.prob-riel {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--riel);
+  overflow: hidden;
+}
+.prob-relleno {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.25s ease;
+}
+.prob-relleno.setosa     { background: var(--setosa); }
+.prob-relleno.versicolor { background: var(--versicolor); }
+.prob-relleno.virginica  { background: var(--virginica); }
+.prob-valor {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-suave);
+}
+
+/* ------------------------------------------------------------------
+   Explicaciones: tabla de la fórmula y camino del árbol
+   ------------------------------------------------------------------ */
+.explicacion h3 { margin: 0 0 4px; font-size: 1rem; }
+.nota { margin: 0 0 12px; font-size: 0.875rem; color: var(--texto-suave); }
+
+.formula {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.formula th {
+  text-align: right;
+  font-weight: 500;
+  color: var(--texto-suave);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--linea);
+}
+.formula td {
+  text-align: right;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--linea);
+}
+.formula th:first-child,
+.formula td:first-child { text-align: left; padding-left: 0; }
+.formula th:last-child,
+.formula td:last-child { padding-right: 0; }
+.formula tfoot td { font-weight: 700; border-bottom: none; }
+.formula .suave { color: var(--texto-suave); }
+
+.camino {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+  display: grid;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+.camino li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.camino li::before {
+  content: counter(paso);
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.camino .dato { grid-column: 2; color: var(--texto-suave); }
+.respuesta {
+  grid-column: 3;
+  grid-row: 1;
+  font-weight: 600;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 0 10px;
+}
+.camino .hoja { font-weight: 600; }
+.camino .hoja::before { content: "→"; }
+
+.metricas {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--linea);
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+.metricas strong { color: var(--texto); font-variant-numeric: tabular-nums; }
+
+.pie {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 24px 40px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/* Pantallas pequeñas: la flor arriba del resultado */
+@media (max-width: 520px) {
+  .resultado-arbol { grid-template-columns: 1fr; }
+  .flor { max-width: 180px; margin: 0 auto; }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iris · Prueba los modelos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <p class="antetitulo">Proyecto de ciencia de datos · Dataset Iris</p>
+    <h1>Prueba los modelos</h1>
+    <p class="intro">
+      Mueve los controles y mira cómo responde cada modelo. Los dos se entrenaron en Python
+      (<code>02_preprocesamiento_y_modelos.ipynb</code>) y aquí se usan con JavaScript.
+    </p>
+  </header>
+
+  <main class="paneles">
+
+    <!-- ============================ REGRESIÓN LINEAL ============================ -->
+    <section class="panel">
+      <div class="panel-cabecera">
+        <span class="tipo">Regresión · predice un número</span>
+        <h2>Regresión lineal</h2>
+        <p>Estima el <strong>largo del pétalo</strong> a partir de otras tres medidas.</p>
+      </div>
+
+      <div class="ejemplos">
+        <span>Cargar una flor típica:</span>
+        <button type="button" data-panel="reg" data-ejemplo="setosa">Setosa</button>
+        <button type="button" data-panel="reg" data-ejemplo="versicolor">Versicolor</button>
+        <button type="button" data-panel="reg" data-ejemplo="virginica">Virginica</button>
+      </div>
+
+      <div class="controles">
+        <label class="control">
+          <span class="control-nombre">Largo del sépalo</span>
+          <output id="reg-largo_sepalo-valor"></output>
+          <input type="range" id="reg-largo_sepalo" min="4.3" max="7.9" step="0.1" value="5.9">
+        </label>
+        <label class="control">
+          <span class="control-nombre">Ancho del sépalo</span>
+          <output id="reg-ancho_sepalo-valor"></output>
+          <input type="range" id="reg-ancho_sepalo" min="2.0" max="4.4" step="0.1" value="2.8">
+        </label>
+        <label class="control">
+          <span class="control-nombre">Ancho del pétalo</span>
+          <output id="reg-ancho_petalo-valor"></output>
+          <input type="range" id="reg-ancho_petalo" min="0.1" max="2.5" step="0.1" value="1.3">
+        </label>
+      </div>
+
+      <div class="resultado">
+        <p class="resultado-titulo">Largo del pétalo estimado</p>
+        <p class="resultado-numero"><span id="reg-resultado">–</span> <span class="unidad">cm</span></p>
+      </div>
+
+      <div class="explicacion">
+        <h3>¿Cómo se calculó?</h3>
+        <p class="nota">
+          El modelo multiplica cada medida por su <strong>coeficiente</strong>, suma todo y le agrega el
+          <strong>intercepto</strong>.
+        </p>
+        <table class="formula">
+          <thead>
+            <tr><th>Término</th><th>Coeficiente</th><th>Valor</th><th>Aporte</th></tr>
+          </thead>
+          <tbody id="reg-formula"></tbody>
+          <tfoot>
+            <tr><td colspan="3">Largo del pétalo estimado</td><td id="reg-total"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <p class="metricas">
+        Con los datos de prueba: R² = <strong id="reg-r2"></strong> ·
+        error promedio (MAE) = <strong id="reg-mae"></strong> cm
+      </p>
+    </section>
+
+    <!-- ============================ ÁRBOL DE DECISIÓN ============================ -->
+    <section class="panel">
+      <div class="panel-cabecera">
+        <span class="tipo">Clasificación · predice una categoría</span>
+        <h2>Árbol de decisión</h2>
+        <p>Decide la <strong>especie</strong> de la flor usando sus cuatro medidas.</p>
+      </div>
+
+      <div class="ejemplos">
+        <span>Cargar una flor típica:</span>
+        <button type="button" data-panel="arb" data-ejemplo="setosa">Setosa</button>
+        <button type="button" data-panel="arb" data-ejemplo="versicolor">Versicolor</button>
+        <button type="button" data-panel="arb" data-ejemplo="virginica">Virginica</button>
+      </div>
+
+      <div class="controles">
+        <label class="control">
+          <span class="control-nombre">Largo del sépalo</span>
+          <output id="arb-largo_sepalo-valor"></output>
+          <input type="range" id="arb-largo_sepalo" min="4.3" max="7.9" step="0.1" value="5.9">
+        </label>
+        <label class="control">
+          <span class="control-nombre">Ancho del sépalo</span>
+          <output id="arb-ancho_sepalo-valor"></output>
+          <input type="range" id="arb-ancho_sepalo" min="2.0" max="4.4" step="0.1" value="2.8">
+        </label>
+        <label class="control">
+          <span class="control-nombre">Largo del pétalo</span>
+          <output id="arb-largo_petalo-valor"></output>
+          <input type="range" id="arb-largo_petalo" min="1.0" max="6.9" step="0.1" value="4.3">
+        </label>
+        <label class="control">
+          <span class="control-nombre">Ancho del pétalo</span>
+          <output id="arb-ancho_petalo-valor"></output>
+          <input type="range" id="arb-ancho_petalo" min="0.1" max="2.5" step="0.1" value="1.3">
+        </label>
+      </div>
+
+      <div class="resultado resultado-arbol" id="arb-resultado-caja">
+        <figure class="flor">
+          <svg id="flor" viewBox="-100 -100 200 200" role="img" aria-label="Dibujo de la flor"></svg>
+          <figcaption>Tu flor, dibujada a escala</figcaption>
+        </figure>
+        <div>
+          <p class="resultado-titulo">Especie predicha</p>
+          <p class="resultado-especie" id="arb-resultado">–</p>
+          <div class="probabilidades" id="arb-probabilidades"></div>
+        </div>
+      </div>
+
+      <div class="explicacion">
+        <h3>Camino dentro del árbol</h3>
+        <p class="nota">
+          En cada pregunta, si la respuesta es <strong>sí</strong> el árbol baja por la izquierda;
+          si es <strong>no</strong>, por la derecha.
+        </p>
+        <ol class="camino" id="arb-camino"></ol>
+      </div>
+
+      <p class="metricas">
+        Con los datos de prueba: exactitud = <strong id="arb-exactitud"></strong>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    Datos: Fisher, R. A. (1936), <em>Iris</em>. UCI Machine Learning Repository.
+  </footer>
+
+  <!-- 1) Los modelos exportados desde el notebook 2 -->
+  <script src="modelos.js"></script>
+  <!-- 2) Cómo predice cada modelo -->
+  <script src="prediccion.js"></script>
+  <!-- 3) La interfaz: leer controles y mostrar resultados -->
+  <script src="app.js"></script>
+</body>
+</html>
